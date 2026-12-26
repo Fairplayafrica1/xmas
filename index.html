@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>FAIRPLAY AFRICA Christmas gift</title>
+<title>FAIRPLAY AFRICA Christmas gift (Copy)</title>
 <meta name="claude:search" content="An interactive Christmas gift page from FAIRPLAY AFRICA. The brand's motion logo plays, Santas dance while a greeting pops in, and an elf leads people through six short questions. A gift box opens with opportunities, a career guide or piracy help. Tapping three gifts then stops a bus carrying a wrapped card with their creator spotlight number. Also a holiday card, sign-up form or giveaway.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="FAIRPLAY AFRICA has a Christmas gift for you. Come and open it.">
@@ -38,16 +38,13 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-t
 #deco::before{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:repeating-linear-gradient(45deg,var(--azure) 0 8px,#0000 8px 19px)}#deco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='64'%3E%3Cpath d='M0 64L64 0V64Z' fill='%23e4734f'/%3E%3Cpath d='M64 64L128 0V64Z' fill='%2365d6d6'/%3E%3Cpath d='M128 64L192 0V64Z' fill='%23144c58'/%3E%3C/svg%3E") 50% 0/192px 64px}
 #deco b{position:absolute;right:78px;top:-86px;width:170px;height:170px;border-radius:50%;border:8px solid var(--orange)}
 #deco span{position:absolute;top:0;left:var(--l);width:var(--w);will-change:transform;animation:fall2 var(--t) linear var(--d) infinite}#deco span img{width:100%;display:block}#deco span svg{position:absolute;width:74%;left:-20%;top:-27%;transform:rotate(-19deg);overflow:visible}@keyframes fall2{from{transform:translate3d(0,-22vh,0) rotate(var(--a))}to{transform:translate3d(var(--x),118vh,0) rotate(var(--b))}}
-#skip{z-index:2;background:#ffffffe0;border-radius:10px;padding:8px 12px;bottom:max(76px,env(safe-area-inset-bottom))!important}
 #tap i{width:104px;height:104px;border-radius:50%;background:var(--orange);display:grid;place-items:center;box-shadow:0 7px 0 #a4482a;animation:beat 1.5s ease-in-out infinite}#tap svg{width:44px;fill:#fff;margin-left:8px}@keyframes beat{50%{transform:scale(1.07)}}
 #tap strong{font-weight:900;font-size:clamp(30px,8.6vw,48px);line-height:1.1;letter-spacing:-.045em;max-width:10em;margin-bottom:8px;text-wrap:balance}#tap small{font-weight:600;font-size:15px;color:var(--soft)}
-#skip{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));right:16px}
 #motion.bye{transition:clip-path .6s cubic-bezier(.6,0,.4,1);clip-path:circle(0 at 50% 45%)}
 </style>
 <section id="motion" aria-label="FAIRPLAY AFRICA"><div id="deco" aria-hidden="true"></div>
   <div id="reel"><video id="film" src="video/fairplay-motion.mp4" playsinline preload="auto"></video><svg class="cap" viewBox="0 0 240 170" aria-hidden="true"><use href="#hat"/></svg></div>
   <button id="tap" type="button" hidden><img src="icon.svg" alt="FAIRPLAY AFRICA logo"><strong>FAIRPLAY AFRICA HAS A GIFT FOR YOU</strong><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l15 9-15 9z"/></svg></i>Tap to begin<small>Turn your sound on</small></button>
-  <button id="skip" class="quiet" type="button">Skip intro</button>
 </section>
 
 <style>
@@ -287,8 +284,8 @@ input:focus,textarea:focus{outline:0;border-color:var(--azure);background:#fff}[
 const CONFIG={
   supabaseUrl:"https://dstratvfbjltdvlklygd.supabase.co",            // https://xxxx.supabase.co
   supabaseKey:"sb_publishable_JNK9z8wMiyUkmDwTZuBNhg_lrjxU7EN",            // publishable key (safe to show in a page)
-  whatsappGroup:"",          // community invite link; the button shows once this is filled
-  whatsappSender:"",         // address of the service that sends the gift from FAIRPLAY's own WhatsApp number
+  whatsappGroup:"https://chat.whatsapp.com/HSYe89gMKlxFCDh2yMVZOz?s=cl&p=a&iam=2",          // community invite link; the button shows once this is filled
+  giftSender:"https://dstratvfbjltdvlklygd.supabase.co/functions/v1/xmas-send",
   carol:"",                  // a licensed recording of the carol, e.g. "audio/carol.mp3"; replaces the tune
   site:"https://www.fairplay.africa/",
   instagram:"https://www.instagram.com/fair.playafrica/",
@@ -415,7 +412,6 @@ async function begin(){
 async function hat(){if(hat.done)return;hat.done=1;document.querySelector(".cap").classList.add("on");await wait(calm?100:430);fx.thud();play();await wait(calm?900:1500);wish()}
 film.addEventListener("ended",hat);film.addEventListener("error",()=>{if(begun)hat()});
 $("tap").onclick=async()=>{if(!await begin()){hat.done=1;play();wish()}};
-$("skip").onclick=()=>{soundOn();hat.done=1;film.pause();play();wish()};
 
 /* 2. the greeting pops in word by word, in time with the voice */
 const kw=(t,d=0,c)=>t.split(" ").map((w,i)=>`<span class="kw" style="--i:${i};--d:${d}s;--r:${i%2?14:-14}deg${c?`;color:${c[i%c.length]}`:""}">${esc(w)}</span>`).join(" ");
@@ -461,7 +457,7 @@ story.go=(n,skip)=>{if(skip)hush();const e=$("story");if(!e)return;if(n>5)return
 const Q=[
  {h:()=>`<h2>First, who are you?</h2><div class="two">${field("first","First name",S.first,{auto:"given-name"})}${field("last","Last name",S.last,{auto:"family-name"})}</div>${field("call","What should we call you?",S.call,{ph:"Your nickname works too",auto:"nickname"})}${nav("Continue",1)}`,
   go(f){S.first=val("first");S.last=val("last");S.call=val("call")||S.first;const m=["first","last"].filter(i=>!val(i));return m.length?bad(f,"Add your first and last name.",m):true}},
- {h:()=>`<h2>Where can we reach you, ${esc(S.call)}?</h2>${field("email","Email address",S.email,{type:"email",auto:"email",mode:"email",raw:1,max:160,ph:"you@example.com"})}<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="optin" ${S.optin?"checked":""} style="width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--azure)">Email me new opportunities and FAIRPLAY news</label><p class="err" role="alert"></p><button class="btn" type="submit" >Continue</button><div class="nav"><button class="quiet" type="button" data-back>Back</button></div><p class="fine">We save your answers as you go, to pick your gift and plan for 2027. You can stop our emails any time. <a href="${CONFIG.site}privacy">Privacy policy</a></p>`,
+ {h:()=>`<h2>Where can we reach you, ${esc(S.call)}?</h2>${field("email","Email address",S.email,{type:"email",auto:"email",mode:"email",raw:1,max:160,ph:"you@example.com"})}<label style="display:flex;gap:12px;align-items:center;min-height:44px"><input type="checkbox" id="optin" ${S.optin!==false?"checked":""} style="width:22px;height:22px;min-height:0;flex:none;margin:0;accent-color:var(--azure)">Email me new opportunities and FAIRPLAY news</label><p class="err" role="alert"></p><button class="btn" type="submit" >Continue</button><div class="nav"><button class="quiet" type="button" data-back>Back</button></div><p class="fine">We save your answers as you go, to pick your gift and plan for 2027. You can stop our emails any time. <a href="${CONFIG.site}privacy">Privacy policy</a></p>`,
   go(f,b){S.email=val("email");if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.email))return bad(f,"Check your email address. It should look like you@example.com.",["email"]);S.optin=$("optin").checked;return true}},
  {h:()=>`<h2>What do you do?</h2>${opts(ROLES,S.role)}${S.role==="other"?field("roleOther","Tell us what you do",S.roleOther,{ph:"Actor, sound engineer, student"}):""}${nav(S.role?"Continue":"")}`,
   pick(k){S.role=k;return k!=="other"},go(f){if(S.role==="other"){S.roleOther=val("roleOther");if(!S.roleOther)return bad(f,"Tell us what you do.",["roleOther"])}return true}},
@@ -510,17 +506,16 @@ const msg=k=>`🎁 *FAIRPLAY AFRICA gave you a gift!*\n\nMerry Christmas${S.call
 const WA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.400-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 9c0 3.500 2.500 6 6 6l.700-1.700-2-1-1 .800c-.900-.400-1.500-1-1.900-1.900l.800-1-1-2z" fill="currentColor" stroke="none"/></svg>';
 function gift(k,pop){
   go("gift");S.gift=k;$("gh").textContent=pop?`${S.call}, this is yours`:GIFTS[k][0];const sh=$("sheet");sh.classList.remove("burst");
-  sh.innerHTML=(saved===false?`<div class="warn" id="warn">Your answers haven't been saved yet.<button class="quiet" type="button" id="again">Try again</button></div>`:"")+G[k]()+`<form class="wa" id="wf" novalidate><h3>Get your gift on WhatsApp</h3><div class="chat"><b>🎁 FAIRPLAY AFRICA gave you a gift!</b><span>Your list, your links and our pages, all in one message.</span><i>${SOC.map(([k,n])=>`<a href="${CONFIG[k]}" target="_blank" rel="noopener" aria-label="FAIRPLAY AFRICA on ${n}">${ico(k)}</a>`).join("")}<a href="${CONFIG.site}" target="_blank" rel="noopener" aria-label="FAIRPLAY AFRICA website">${ico("web")}</a></i></div>${field("wa","WhatsApp number",S.wa,{type:"tel",auto:"tel",mode:"tel",max:20,ph:"0801 234 5678"})}<p class="err" role="alert"></p><button class="btn" type="submit">${WA}Send my gift to my WhatsApp</button><p class="fine">FAIRPLAY AFRICA will also message you there when new opportunities open. Reply stop any time.</p></form><button class="btn" type="button" id="more2">Open your second gift</button>`;
+  sh.innerHTML=(saved===false?`<div class="warn" id="warn">Your answers haven't been saved yet.<button class="quiet" type="button" id="again">Try again</button></div>`:"")+G[k]()+`<form class="wa" id="wf" novalidate><h3>Get your gift by email</h3><p>We'll send it to <b>${esc(S.email)}</b></p><p class="err" role="alert"></p><button class="btn" type="submit">Email me my gift</button></form><button class="btn" type="button" id="more2">Open your second gift</button>`;
   if(pop){void sh.offsetWidth;sh.classList.add("burst")}
   $("more").innerHTML=`<h3>These two are yours as well</h3><div class="opts">${Object.keys(GIFTS).filter(x=>x!==k).map(x=>`<button type="button" class="opt" data-g="${x}">${pic(GIFTS[x][1])}<span>${GIFTS[x][0]}</span></button>`).join("")}</div>`;
   $("more2").onclick=()=>S.no||followed()?second():hunt();if($("again"))$("again").onclick=async e=>{e.target.textContent="Saving";if(await save())$("warn").remove();else e.target.textContent="Try again"};
-  const wf=$("wf"),done=sent=>{wf.innerHTML=`<div class="ok"><i>${ico("tick")}</i><h3>${sent?"Sent! Check your WhatsApp":$("pv")?"This is a preview":`Got it, ${esc(S.call)}!`}</h3><p>${sent?`Your gift is in your WhatsApp on ${esc(S.wa)}.`:$("pv")?"Your number wasn't saved. On the live page, FAIRPLAY AFRICA will send your gift to it.":`FAIRPLAY AFRICA will send your gift to ${esc(S.wa)} on WhatsApp.`}</p><button class="quiet" type="button" id="chg">Change my number</button></div>`;$("chg").onclick=()=>{S.waK={};gift(k)}};
-  if(S.waK?.[k])done(S.waK[k]==="sent");
-  wf.onsubmit=async e=>{e.preventDefault();if(!$("wa"))return;const n=phone(val("wa"));if(!n)return bad(wf,"Check your number. It should look like 0801 234 5678 or start with a country code.",["wa"]);
-    const b=wf.querySelector(".btn"),t=b.innerHTML;b.disabled=true;b.textContent="Sending";S.wa=n;S.waIn=true;let sent=false;
-    if(!await save()){b.disabled=false;b.innerHTML=t;return bad(wf,"We couldn't save your number. Check your connection and try again.")}
-    if(CONFIG.whatsappSender)try{sent=(await fetch(CONFIG.whatsappSender,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:S.id,gift:k,text:msg(k)})})).ok}catch{}
-    (S.waK||={})[k]=sent?"sent":"saved";done(sent);fx.shine();burst(.5,.6,60);keep()};
+  const wf=$("wf"),done=()=>{wf.innerHTML=`<div class="ok"><i>${ico("tick")}</i><h3>Sent! Check your email</h3><p>Your gift is on its way to ${esc(S.email)}. Check spam if you don't see it.</p></div>`};
+  if(S.mailed?.[k])done();
+  wf.onsubmit=async e=>{e.preventDefault();const b=wf.querySelector(".btn");if(!b)return;b.disabled=true;b.textContent="Sending";let ok=false;
+    if(await save())try{ok=(await fetch(CONFIG.giftSender,{method:"POST",headers:{"Content-Type":"application/json",apikey:CONFIG.supabaseKey},body:JSON.stringify({id:S.id,gift:k})})).ok}catch{}
+    if(!ok){b.disabled=false;b.textContent="Email me my gift";wf.querySelector(".err").textContent="We couldn't send it. Check your connection and try again.";return}
+    (S.mailed||={})[k]=1;done();fx.shine();burst(.5,.6,60);keep()};
   keep();
 }
 $("more").onclick=e=>{const b=e.target.closest("[data-g]");if(b){gift(b.dataset.g);fx.pop(3)}};
@@ -565,7 +560,8 @@ function cardSvg(css=""){
 <text x="76" y="370" font-size="54" font-weight="700" fill="#fff" letter-spacing="-2">Creator Spotlight 2027</text>
 ${(n.length<2?[660,440,220]:n.length<3?[220,110]:[90,45]).map((d,i,a)=>`<text x="${(n.length<2?40:60)+d}" y="${n.length<3?880:800}" font-size="${fs}" font-weight="900" fill="#144c58" stroke="#65d6d6" stroke-width="5" stroke-opacity="${(.25+.6*(i+1)/a.length).toFixed(2)}" letter-spacing="${-fs*.025}" aria-hidden="true">${n}</text>`).join("")}<text x="${n.length<2?40:60}" y="${n.length<3?880:800}" font-size="${fs}" font-weight="900" fill="#e4734f" letter-spacing="${-fs*.025}">${n}</text>
 <text x="76" y="1000" font-size="${ns}" font-weight="800" fill="#fff" letter-spacing="-3">${esc(name)}</text><text x="76" y="1066" font-size="37" font-weight="600" fill="#65d6d6">${n==="1"?"First creator in the FAIRPLAY spotlight":`Number ${n} in the FAIRPLAY spotlight`}</text>
-<text x="76" y="1172" font-size="31" font-weight="600" fill="#fff">Africa makes the play. We make it fair.</text>
+<text x="76" y="1120" font-size="31" font-weight="600" fill="#fff">Africa makes the play. We make it fair.</text>
+<text x="76" y="1167" font-size="27" font-weight="700" fill="#65d6d6">fairplay.africa · LinkedIn: FAIRPLAY AFRICA LIMITED</text><text x="76" y="1207" font-size="27" font-weight="600" fill="#fff">Instagram @fair.playafrica · X @fairplay_africa</text>
 <g transform="translate(0 1230)">${Array.from({length:9},(_,i)=>`<path d="M${i*120} 120L${i*120+120} 0V120Z" fill="${["#e4734f","#65d6d6","#fff"][i%3]}"/>`).join("")}</g></svg>`}
 function second(){
   go("second");const w=$("wrapd");w.classList.remove("un");w.disabled=false;$("det").hidden=true;$("num").innerHTML="";$("srow").innerHTML="";
@@ -585,7 +581,7 @@ $("wrapd").onclick=()=>unwrap();
 function after(fresh){
   $("wrapd").disabled=true;$("sh").textContent=S.no===1?`${S.call}, you're first on our list!`:`${S.call}, you're number ${S.no} on our list!`;
   $("sp").textContent=S.no===1?"Congratulations! You'll be the first creator we spotlight in 2027.":"We spotlight a creator every two weeks from January, in number order.";
-  $("srow").innerHTML=`<button class="btn" type="button" id="svc">Save or share my card</button>`;$("svc").onclick=shareCard;
+  $("srow").innerHTML=`<button class="btn" type="button" id="svc">Save or share my card</button><p style="flex-basis:100%;text-align:center">${[[CONFIG.site,"Website"],[CONFIG.whatsappGroup,"WhatsApp community"],...SOC.map(([k,n])=>[CONFIG[k],n])].map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener" style="display:inline-block;padding:10px;color:#fff">${t}</a>`).join("")}</p>`;$("svc").onclick=shareCard;
   $("det").hidden=false;$("df").innerHTML=`<h2>Tell us about you, so we can spotlight you</h2>${field("wa2","WhatsApp number",S.wa,{type:"tel",auto:"tel",mode:"tel",max:20,ph:"0801 234 5678"})}${field("ig","Instagram handle",S.ig,{raw:1,ph:"@yourname"})}${field("topic","What's the one thing you want us to spotlight?",S.topic,{area:1,ph:"My new short film, how I started, my editing work"})}${field("link","Link to your best work",S.link,{s:"You can skip this",mode:"url",raw:1,max:300,ph:"https://"})}<p class="err" role="alert"></p><button class="btn" type="submit">Send my details</button><p class="fine">We'll use your number to message you about your spotlight.</p><div class="nav"><button class="quiet" type="button" id="later">I'll do this later</button></div>`;
   $("later").onclick=()=>bye();
 }
@@ -604,7 +600,7 @@ async function shareCard(){
     const c=document.createElement("canvas");c.width=1080;c.height=1350;c.getContext("2d").drawImage(im,0,0);const blob=await new Promise(r=>c.toBlob(r,"image/png")),name="FAIRPLAY spotlight card.png",file=new File([blob],name,{type:"image/png"});
     const dl=window.claude?.use?await Promise.race([window.claude.use("downloads"),wait(4000).then(()=>null)]):null;
     if(dl)await dl.save({filename:name,data:blob});
-    else if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],text:"I'm in the FAIRPLAY AFRICA creator spotlight"});
+    else if(navigator.canShare?.({files:[file]}))await navigator.share({files:[file],text:`I'm in the FAIRPLAY AFRICA creator spotlight\n${CONFIG.site}\nJoin the community: ${CONFIG.whatsappGroup}`});
     else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
     b.textContent=t;
   }catch(e){console.warn(e);b.textContent=e?.name==="AbortError"?t:"Take a screenshot to save it"}
