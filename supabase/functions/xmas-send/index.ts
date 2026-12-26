@@ -33,7 +33,13 @@ const GUIDE={
   ["End of March","Track three numbers","Money in, money out, and customers who came back."]]
 };
 const PROTECT=[["Keep your proof","Save project files, drafts and dates somewhere safe."],["Send films carefully","Use a password, turn off downloads and put the viewer's name on the picture."],["Register your work","In Nigeria you own the copyright without registering. Registering with the Nigerian Copyright Commission makes it easier to prove."],["If it leaks, collect evidence first","Screenshot the link, the account and the date before you report it."]];
-const FOOT = `\n\nFollow FAIRPLAY AFRICA\nWebsite: https://www.fairplay.africa/\nInstagram: https://www.instagram.com/fair.playafrica/\nX: https://x.com/fairplay_africa\nLinkedIn: https://www.linkedin.com/company/fair-play-africa/`;
+const LINKS = [
+  ["web", "Website", "https://www.fairplay.africa/"],
+  ["whatsapp", "WhatsApp community", "https://chat.whatsapp.com/HSYe89gMKlxFCDh2yMVZOz?s=cl&p=a&iam=2"],
+  ["instagram", "Instagram", "https://www.instagram.com/fair.playafrica/"],
+  ["x", "X", "https://x.com/fairplay_africa"],
+  ["linkedin", "LinkedIn", "https://www.linkedin.com/company/fair-play-africa/"],
+];
 const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const CORS = {
   "Access-Control-Allow-Origin": "*",
@@ -42,20 +48,46 @@ const CORS = {
 };
 const reply = (status: number) => new Response(null, { status, headers: CORS });
 
-function body(gift: string, role: string) {
+type Item = { title: string; note?: string; text?: string; url?: string; cta?: string };
+
+function content(gift: string, role: string): { intro: string; items: Item[] } {
   if (gift === "opportunities") {
     const now = Date.now();
-    return "Here are opportunities you can still go for:\n\n" + OPPS
-      .filter((o) => Date.UTC(o.close[0], o.close[1] - 1, o.close[2], 23) > now)
-      .map((o) => `${o.n}\nCloses ${o.close[2]} ${MONTHS[o.close[1] - 1]} ${o.close[0]}\n${o.u}`)
-      .join("\n\n");
+    return {
+      intro: "Here are opportunities you can still go for.",
+      items: OPPS.filter((o) => Date.UTC(o.close[0], o.close[1] - 1, o.close[2], 23) > now).map((o) => ({
+        title: o.n, note: `Closes ${o.close[2]} ${MONTHS[o.close[1] - 1]} ${o.close[0]}`, text: `${o.t} ${o.who}`, url: o.u, cta: o.a,
+      })),
+    };
   }
   if (gift === "career") {
     const plan = (GUIDE as Record<string, string[][]>)[role] ?? GUIDE.creator;
-    return "Here is your plan for the first 90 days of 2027:\n\n" +
-      plan.map(([w, h, t]) => `${w}: ${h}\n${t}`).join("\n\n");
+    return { intro: "Here is your plan for the first 90 days of 2027.", items: plan.map(([note, title, text]) => ({ note, title, text })) };
   }
-  return "Here is how to protect your work:\n\n" + PROTECT.map(([h, t]) => `${h}\n${t}`).join("\n\n");
+  return { intro: "Here is how to protect your work.", items: PROTECT.map(([title, text]) => ({ title, text })) };
+}
+
+const SITE = "https://xmas.fairplay.africa/email";
+const h = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function render(name: string, intro: string, items: Item[]) {
+  const cards = items.map((i) => `<tr><td style="padding:0 24px 14px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2fbfb;border-radius:14px;border-left:5px solid #e4734f"><tr><td style="padding:16px 18px">
+${i.note ? `<div style="font-size:12px;font-weight:bold;color:#b4512f;text-transform:uppercase;letter-spacing:1px">${h(i.note)}</div>` : ""}
+<div style="font-size:18px;font-weight:bold;color:#144c58;padding:4px 0">${h(i.title)}</div>
+${i.text ? `<div style="font-size:15px;line-height:23px;color:#33484d">${h(i.text)}</div>` : ""}
+${i.url ? `<div style="padding-top:12px"><a href="${h(i.url)}" style="display:inline-block;background:#144c58;color:#ffffff;text-decoration:none;font-weight:bold;font-size:14px;padding:11px 18px;border-radius:999px">${h(i.cta ?? "Open")}</a></div>` : ""}
+</td></tr></table></td></tr>`).join("");
+  const links = LINKS.map(([icon, label, url]) => `<tr><td style="padding:7px 10px 7px 0"><a href="${url}"><img src="${SITE}/${icon}.png" width="22" height="22" alt="" style="display:block"></a></td><td><a href="${url}" style="font-size:15px;color:#144c58;text-decoration:none">${label}</a></td></tr>`).join("");
+  return `<!doctype html><html><body style="margin:0;background:#e9f3f4;font-family:Arial,Helvetica,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:20px 10px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:20px;overflow:hidden">
+<tr><td style="background:#144c58;padding:30px 24px"><img src="${SITE}/logo.png" width="80" alt="FAIRPLAY AFRICA" style="display:block;color:#ffffff">
+<div style="font-size:28px;line-height:34px;font-weight:bold;color:#ffffff;padding-top:22px">Merry Christmas${name ? ", " + h(name) : ""}</div>
+<div style="font-size:16px;color:#65d6d6;padding-top:8px">${h(intro)}</div></td></tr>
+<tr><td style="height:6px;background:#e4734f;font-size:0">&nbsp;</td></tr><tr><td style="height:22px"></td></tr>
+${cards}
+<tr><td style="padding:14px 24px 28px;border-top:1px solid #dceaec"><div style="font-size:16px;font-weight:bold;color:#144c58;padding-bottom:8px">Find FAIRPLAY AFRICA</div><table role="presentation" cellpadding="0" cellspacing="0">${links}</table></td></tr>
+</table></td></tr></table></body></html>`;
 }
 
 const db = (query: string, init: RequestInit = {}) => {
@@ -90,6 +122,7 @@ Deno.serve(async (req) => {
   if (!(await claim.json()).length) return reply(200);
 
   const name = String(row.call_name ?? "").replace(/[^\p{L}\p{M} '-]/gu, "").slice(0, 40).trim();
+  const { intro, items } = content(gift, row.role);
   const sent = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
@@ -97,7 +130,10 @@ Deno.serve(async (req) => {
       from: Deno.env.get("MAIL_FROM") ?? "FAIRPLAY AFRICA <gift@fairplay.africa>",
       to: [row.email],
       subject: "Your Christmas gift from FAIRPLAY AFRICA",
-      text: `Merry Christmas${name ? ", " + name : ""}.\n\n${body(gift, row.role)}${FOOT}`,
+      html: render(name, intro, items),
+      text: `Merry Christmas${name ? ", " + name : ""}. ${intro}\n\n` +
+        items.map((i) => [i.title, i.note, i.text, i.url].filter(Boolean).join("\n")).join("\n\n") +
+        "\n\n" + LINKS.map(([, label, url]) => `${label}: ${url}`).join("\n"),
     }),
   });
   if (!sent.ok) {
